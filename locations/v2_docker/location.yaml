@@ -1,0 +1,49 @@
+# A TolTECA v3 location in Docker whose taco_recipes service runs the v2
+# preset: Unity's v2 pointing workflow (tolproj, tolteca v1) with Citlali 4.2
+# and Kidscpp 3.1.0 built by Spack. Mount these checkouts under
+# /opt/toltec/sources:
+#
+#   tolteca_deploy, tollan  the location's tools (main, v3.x)
+#   taco_recipes            a checkout with the v2 preset
+#   tula_cmake, tula        recipe repositories
+#   kidscpp                 at 3.1.0
+#   citlali                 at gw_dev_spack (4.2.0)
+#
+# and the raw-data archive at /data_lmt. Keep the container user's home in a
+# volume too: the Spack store (user scope) and uv's Python are there.
+#
+# Docker needs about 12 GB of memory: Citlali's main.cpp compiles in one
+# process of about 7.7 GB. On linux-aarch64, `regions` 0.10 (tolteca v1) has
+# no wheel and builds from source: install python3.12-dev and run
+# `CC=gcc-14 just run taco_recipes sync`.
+location:
+  path: /opt/toltec/location
+  uv:
+    project:
+      requires_python: '>=3.13'
+      dependencies: []
+    workspace:
+      sources:
+        - file:///opt/toltec/sources/tolteca_deploy
+        - file:///opt/toltec/sources/tollan
+  src:
+    - file:///opt/toltec/sources/taco_recipes
+  cpp:
+    preset: ubuntu-gcc14-no_sys_libs
+    # Parallel builds within Docker's memory, as tolteca_deploy's Docker
+    # location test does.
+    build_jobs: 6
+    develop:
+      sources:
+        - file:///opt/toltec/sources/tula_cmake
+        - file:///opt/toltec/sources/tula
+        - file:///opt/toltec/sources/kidscpp
+        - file:///opt/toltec/sources/citlali
+    specs:
+      - citlali@4.2.0+openmp %cxx=gcc@14.2.0 ^kidscpp@3.1.0
+  run:
+    data_lmt:
+      type: symlink
+      path: /data_lmt
+    taco_recipes:
+      preset: v2

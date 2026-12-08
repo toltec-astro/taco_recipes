@@ -1,0 +1,15 @@
+# justfile — taco_recipes.v2 preset entry point
+# Loaded as `mod taco_recipes` by location/run/justfile.
+# Recipes available as: just run taco_recipes <recipe>
+
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+ROOT    := env_var("TOLTECA_DEPLOY_ROOT")
+SVC_DIR := ROOT / "run" / "taco_recipes"
+DEPLOY  := ROOT / ".venv" / "bin" / "tolteca_deploy"
+VENV    := SVC_DIR / ".venv"
+PYTHON  := VENV / "bin" / "python"
+TOLPROJ := VENV / "bin" / "tolproj"
+KIDS    := SVC_DIR / "kids"
+
+import 'just.d/00_default.just'

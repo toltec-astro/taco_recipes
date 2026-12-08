@@ -1,0 +1,24 @@
+# config.d/00_tolproj.yaml — tolproj configuration for a location without Slurm
+# `just run taco_recipes config` merges config.d/*.yaml in lexical order (later
+# files win), expands environment variables and writes $TOLPROJ_CONFIG.
+# Location overrides go in config.d/50_local.yaml through preset_overrides.
+config_schema_version: 1
+cluster: local
+storage:
+  project_root: ${TOLTECA_DEPLOY_ROOT}/run/taco_recipes/projects
+data_access:
+  mode: mounted
+  telescope_root: ${TOLTECA_DEPLOY_ROOT}/run/data_lmt/tel
+  tcs_root: ${TOLTECA_DEPLOY_ROOT}/run/data_lmt/toltec/tcs
+paths:
+  db_path: ${TOLTECA_DEPLOY_ROOT}/run/taco_recipes/toltec_meta.db
+  scripts_dir: package:tolproj.legacy_scripts
+# Slurm keeps tolproj's default (enabled): setup-pointing-reductions writes the
+# #SBATCH header into 02_redu.sh even when the script runs without Slurm.
+# Commands that would submit run with --no-sbatch.
+binaries:
+  python_path: ${TOLTECA_DEPLOY_ROOT}/run/taco_recipes/.venv/bin/python
+  tolproj_path: ${TOLTECA_DEPLOY_ROOT}/run/taco_recipes/.venv/bin/tolproj
+  tolteca_path: ${TOLTECA_DEPLOY_ROOT}/run/taco_recipes/.venv/bin/tolteca
+  citlali_path: ${TOLTECA_DEPLOY_ROOT}/bin/citlali
+  kids_path: ${TOLTECA_DEPLOY_ROOT}/run/taco_recipes/kids/view/bin/kids

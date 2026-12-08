@@ -1,0 +1,47 @@
+# Spack environment of the v2 `kids` program (kidscpp v0.1.x), which
+# `tolproj reduce-tunes` runs. `just run taco_recipes build_kids` copies it to
+# run/taco_recipes/kids/; the program is kids/view/bin/kids.
+spack:
+  specs:
+  # The preset's compiler_mixing: false gives the dependencies the same compiler.
+  - kidscpp-v0@0.1-203e45c %cxx=gcc@11.5.0
+  include:
+  - ${TOLTECA_CPP_ENV}/config
+  repos:
+    toltec.taco_recipes_v2: $env/../spack/spack_repo/toltec/taco_recipes_v2
+  packages:
+    # The preset requires GCC 14 for C++; the root spec chooses GCC 11.5.0.
+    cxx::
+      require: gcc
+    # The preset pins the versions Citlali 4.x uses; the v2 line keeps
+    # Unity's (Conan) versions.
+    fmt::
+      require: "@8.1.1"
+    spdlog::
+      require: "@1.10.0"
+    yaml-cpp::
+      require: "@0.7.0"
+    ceres-solver::
+      require: "@2.0.0"
+    # Ceres's dependencies as in the GCC 11 check (Unity: glog 0.5.0, which
+    # Spack does not have).
+    glog::
+      require: "@0.6.0"
+    gflags::
+      require: "@2.2.2"
+  concretizer:
+    # GCC 11.5.0 in the store was built by the preset's compiler; its graph
+    # sits beside the GCC 11 graph. The default strategy does not finish.
+    duplicates:
+      strategy: full
+  config:
+    install_tree:
+      root: $env/store
+    build_stage:
+    - $env/stage
+  # Spack resolves a relative view root from the environment folder; it does
+  # not expand $env there.
+  view:
+    default:
+      root: view
+      link: roots

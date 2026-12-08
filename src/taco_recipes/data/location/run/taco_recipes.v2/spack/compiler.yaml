@@ -1,0 +1,17 @@
+# Spack environment of GCC 11.5.0, the compiler of the v2 `kids` program.
+# `just run taco_recipes build_kids` copies it to run/taco_recipes/kids/compiler/
+# and installs it into the store of kids.yaml before that environment is
+# solved: Spack does not build a compiler in a solve.
+spack:
+  specs:
+  # Unity built kids with GCC 11.2; Spack has 11.5.0. One stage, no
+  # sanitizers. Fortran is for OpenBLAS.
+  - gcc@11.5.0 ~bootstrap ~libsanitizer languages=c,c++,fortran
+  include:
+  - ${TOLTECA_CPP_ENV}/config
+  config:
+    install_tree:
+      root: $env/../store
+    build_stage:
+    - $env/../stage
+  view: false

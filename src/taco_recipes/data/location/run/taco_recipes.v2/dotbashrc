@@ -1,0 +1,25 @@
+# dotbashrc — the TolTECA v2 reduction workflow in this shell
+#
+#   source <location>/run/taco_recipes/dotbashrc
+#
+# Activates the location, then the v2 Python environment, so that tolproj,
+# tolteca (v1) and citlali run by name, as after sourcing
+# /work/toltec/toltec_shared/dotbashrc_toltec_shared on Unity. Also writes
+# tolproj's configuration ($TOLPROJ_CONFIG) from config.d/.
+
+_taco_v2_dir="$(cd -P "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+if [[ ! -x "${_taco_v2_dir}/.venv/bin/python" ]]; then
+    echo "taco_recipes: no v2 environment; run: just run taco_recipes sync" >&2
+    unset _taco_v2_dir
+    return 1
+fi
+source "${_taco_v2_dir}/../../dotbashrc"
+set -a
+for _taco_v2_env in "${_taco_v2_dir}"/env.d/*.env; do
+    source "${_taco_v2_env}"
+done
+set +a
+source "${_taco_v2_dir}/.venv/bin/activate"
+"${_taco_v2_dir}/.venv/bin/python" "${_taco_v2_dir}/tolproj_config.py" \
+    "${_taco_v2_dir}/config.d"
+unset _taco_v2_dir _taco_v2_env
