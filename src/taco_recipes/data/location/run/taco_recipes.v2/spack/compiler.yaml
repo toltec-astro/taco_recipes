@@ -9,6 +9,10 @@ spack:
   - gcc@11.5.0 ~bootstrap ~libsanitizer languages=c,c++,fortran
   include:
   - ${TOLTECA_CPP_ENV}/config
+  packages:
+    # The kids environment reuses this GCC: the same target as kids.yaml.
+    all:
+      target: [x86_64]
   config:
     install_tree:
       root: $env/../store

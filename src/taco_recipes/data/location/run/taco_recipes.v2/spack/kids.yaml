@@ -10,6 +10,12 @@ spack:
   repos:
     toltec.taco_recipes_v2: $env/../spack/spack_repo/toltec/taco_recipes_v2
   packages:
+    # Unity built kids without -march: on x86-64 hosts, build every node for
+    # generic x86_64, not for the host's microarchitecture. Other families
+    # ignore the entry. (A `conflict` under `all` also drops optional
+    # dependencies: Spack weighs it on every node.)
+    all:
+      target: [x86_64]
     # The preset requires GCC 14 for C++; the root spec chooses GCC 11.5.0.
     cxx::
       require: gcc
