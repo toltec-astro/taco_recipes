@@ -37,10 +37,10 @@ location:
     specs:
       - citlali@4.2.1+openmp ^kidscpp@3.1.0
   run:
-    # The raw-data tree on izar's data disk, in Unity's layout (tel/,
-    # toltec/tcs/<interface>/).
+    # The raw-data tree on izar's data disk, in the LMT layout (data_lmt/
+    # with tel/ and toltec/tcs/<interface>/, as Unity's /nese/toltec/data_lmt).
     data_lmt:
       type: symlink
-      path: /pcdisk/izar.b/toltec.raw
+      path: /pcdisk/izar.b/toltec.raw/data_lmt
     taco_recipes:
       preset: v2
