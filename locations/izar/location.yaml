@@ -1,0 +1,44 @@
+# A TolTECA v3 location on izar (Fedora 40, x86_64) whose taco_recipes service
+# runs the v2 preset: Unity's v2 pointing workflow (tolproj, tolteca v1) with
+# Citlali 4.2 and Kidscpp 3.1.0 built by Spack. Every source is a commit on
+# GitHub: the set that reproduced Unity's redu09 in Docker. To move a source,
+# change its commit here and run `just run update`.
+#
+# tolproj (in the preset's uv.lock) is private; uv reads it with the Git
+# credentials of the user who runs `just run taco_recipes sync`.
+location:
+  path: /usr/local/toltec/opt/toltec_astro/locations/toltec_astro_v2
+  stack: {}
+  uv:
+    project:
+      requires_python: ">=3.13"
+      dependencies: []
+    workspace:
+      sources:
+        # main
+        - git+https://github.com/toltec-astro/tolteca_deploy.git@1834e761af18bde6b5be3b0fbb084bb9583bccb8
+  src:
+    # v2_compat
+    - git+https://github.com/toltec-astro/taco_recipes.git@c98838a1c1171d0641fd67cc5dc3f9a2bdf6e7e0
+  cpp:
+    preset: fedora-gcc14
+    develop:
+      sources:
+        # v3.x_spack
+        - git+https://github.com/toltec-astro/tula_cmake.git@1ea68a1d7c16718d1e1c68459e59affb74078bbf
+        # v3.x
+        - git+https://github.com/toltec-astro/tula.git@b411550d96f68e5ddae44b0897379a5c89e8f772
+        # Kidscpp 3.1.0 (the tip of v3.x_spack)
+        - git+https://github.com/toltec-astro/kidscpp.git@498ece1113001ae2d42d96d9fc29152aea3eaaef
+        # gw_dev_spack (4.2.1)
+        - git+https://github.com/toltec-astro/citlali.git@a3dd2ef0ac197374e03887724e9e720645e36c6a
+    # The preset's compiler (GCC 14.2.1) and the host target (zen5), as
+    # Unity built Citlali with -march=native.
+    specs:
+      - citlali@4.2.1+openmp ^kidscpp@3.1.0
+  run:
+    # The raw-data tree: Unity's layout (tel/, toltec/tcs/<interface>/).
+    data_lmt:
+      type: mkdir
+    taco_recipes:
+      preset: v2
