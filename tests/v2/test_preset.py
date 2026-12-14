@@ -183,7 +183,7 @@ def test_reduce_runs_the_generated_script_in_its_folder(root: Path, tmp_path: Pa
     assert result.stdout.strip() == str(folder)
 
 
-def test_build_kids_installs_the_compiler_then_the_program_with_the_location_spack(
+def test_build_kids_installs_the_program_with_the_location_spack(
     root: Path, tmp_path: Path
 ):
     spack_root = tmp_path / "spack"
@@ -195,19 +195,13 @@ def test_build_kids_installs_the_compiler_then_the_program_with_the_location_spa
     assert result.returncode == 0, result.stderr
     kids = root / "run" / "taco_recipes" / "kids"
     assert log.read_text().splitlines() == [
-        f"-e {kids}/compiler concretize -f",
-        f"-e {kids}/compiler install",
         f"-e {kids} concretize -f",
         f"-e {kids} install",
     ]
     assert "path" not in result.stdout
-    for manifest, environment in (
-        ("compiler.yaml", kids / "compiler"),
-        ("kids.yaml", kids),
-    ):
-        assert (environment / "spack.yaml").read_text() == (
-            PRESET / "spack" / manifest
-        ).read_text()
+    assert (kids / "spack.yaml").read_text() == (
+        PRESET / "spack" / "kids.yaml"
+    ).read_text()
 
 
 def test_build_kids_fails_without_the_location_spack(root: Path):
@@ -216,7 +210,7 @@ def test_build_kids_fails_without_the_location_spack(root: Path):
     assert "path" not in result.stdout
 
 
-def test_kids_environments_use_the_location_configuration_and_one_store(root: Path):
+def test_kids_environment_uses_the_location_configuration_and_packages(root: Path):
     service = root / "run" / "taco_recipes"
     kids = service / "kids"
 
@@ -226,15 +220,14 @@ def test_kids_environments_use_the_location_configuration_and_one_store(root: Pa
     def resolve(value: str, env: Path) -> Path:
         return Path(value.replace("$env", str(env))).resolve()
 
-    compiler, program = manifest("compiler.yaml"), manifest("kids.yaml")
-    for spack in (compiler, program):
-        assert spack["include"] == ["${TOLTECA_CPP_ENV}/config"]
-    # The compiler is installed into the store that the program's solve uses.
+    program = manifest("kids.yaml")
+    # The location's configuration, and its installed packages as an upstream.
+    assert program["include"] == [
+        "${TOLTECA_CPP_ENV}/config",
+        "${TOLTECA_CPP_ENV}/upstream",
+    ]
     store = resolve(program["config"]["install_tree"]["root"], kids)
     assert store == kids.resolve() / "store"
-    assert (
-        resolve(compiler["config"]["install_tree"]["root"], kids / "compiler") == store
-    )
     repo = resolve(program["repos"]["toltec.taco_recipes_v2"], kids)
     assert (repo / "repo.yaml").is_file()
     # tolproj's kids_path (config.d) is the program in the environment's view.

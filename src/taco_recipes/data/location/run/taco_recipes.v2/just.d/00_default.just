@@ -9,15 +9,12 @@ _default:
 sync:
     UV_PROJECT_ENVIRONMENT="{{VENV}}" uv sync --frozen --project "{{SVC_DIR}}"
 
-# Build the v2 `kids` program (kidscpp v0.1.x) with GCC 11.5.0 in the
-# service's Spack environments (kids/), with the location's Spack and
-# configuration. tolproj runs kids/view/bin/kids.
+# Build the v2 `kids` program (kidscpp v1.x) in the service's Spack
+# environment (kids/), with the location's Spack, configuration and installed
+# packages. tolproj runs kids/view/bin/kids.
 build_kids:
-    mkdir -p "{{KIDS}}/compiler"
-    cp "{{SVC_DIR}}/spack/compiler.yaml" "{{KIDS}}/compiler/spack.yaml"
+    mkdir -p "{{KIDS}}"
     cp "{{SVC_DIR}}/spack/kids.yaml" "{{KIDS}}/spack.yaml"
-    "$SPACK_ROOT/bin/spack" -e "{{KIDS}}/compiler" concretize -f
-    "$SPACK_ROOT/bin/spack" -e "{{KIDS}}/compiler" install
     "$SPACK_ROOT/bin/spack" -e "{{KIDS}}" concretize -f
     "$SPACK_ROOT/bin/spack" -e "{{KIDS}}" install
 

@@ -7,7 +7,7 @@ a TolTECA v3 location, until v2 retires. A location selects this preset for its
 | Part | Where it lives in the location |
 | --- | --- |
 | tolteca v1, tollan v1, tolproj and kidsproc at Unity's commits, with the versions of Unity's Python environment | `run/taco_recipes/.venv`, from the preset's `uv.lock` |
-| The v2 `kids` program (kidscpp v0.1.x), which `tolproj reduce-tunes` runs | `run/taco_recipes/kids/view/bin/kids`, built by the location's Spack with GCC 11.5.0 |
+| The v2 `kids` program (kidscpp v1.x), which `tolproj reduce-tunes` runs | `run/taco_recipes/kids/view/bin/kids`, built by the location's Spack with the packages installed for Citlali |
 | tolproj's configuration | `run/taco_recipes/tolproj.yaml`, written from `config.d/` |
 | tolproj's projects | `run/taco_recipes/projects/` |
 | Citlali | the location's C++ environment (`bin/citlali`) |
@@ -48,8 +48,9 @@ just run taco_recipes build_kids
 Do not use `just cpp install` here. After the install, it runs the program of
 each TolTEC package in the environment, and Kidscpp 3.1.0 installs no `kidscpp`
 program, so that check fails. `build_kids` needs an activated location with a
-C++ environment. It builds GCC 11.5.0, then the program and its libraries, with
-the location's Spack and configuration, into `run/taco_recipes/kids/`.
+C++ environment. It builds the program with the location's Spack,
+configuration and installed packages; what the location lacks is installed
+into `run/taco_recipes/kids/`.
 
 ## Use the v2 workflow in a shell
 
@@ -120,8 +121,8 @@ depends on this preset.
 
 - This preset owns the v2 Python environment (`pyproject.toml` and `uv.lock`,
   at Unity's commits and versions), the Spack recipes and environments of the
-  v2 `kids` program (`spack/`, at the commits of the backport branches kidscpp
-  `v0.1.x_spack` and Tula `kids_v0.1.x_spack`), the service recipes and
+  v2 `kids` program (`spack/`, at the commit of the backport branch kidscpp
+  `v1.x_spack`), the service recipes and
   tolproj's configuration for a location. v1 and v2 compatibility lives only
   here and in the backport branches of the programs it builds.
 - After a change to `pyproject.toml`, run `uv lock --project <this folder>` and

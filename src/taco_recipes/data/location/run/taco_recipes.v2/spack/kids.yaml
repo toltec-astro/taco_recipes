@@ -1,45 +1,17 @@
-# Spack environment of the v2 `kids` program (kidscpp v0.1.x), which
+# Spack environment of the v2 `kids` program (kidscpp v1.x), which
 # `tolproj reduce-tunes` runs. `just run taco_recipes build_kids` copies it to
-# run/taco_recipes/kids/; the program is kids/view/bin/kids.
+# run/taco_recipes/kids/; the program is kids/view/bin/kids. It uses the
+# location's configuration and, through the location's upstream scope, the
+# packages installed for Citlali (compiler, target, Tula, Ceres, NetCDF);
+# its own store holds only what the location lacks.
 spack:
   specs:
-  # The preset's compiler_mixing: false gives the dependencies the same compiler.
-  - kidscpp-v0@0.1-203e45c %cxx=gcc@11.5.0
+  - kidscpp-v1@1-04088da
   include:
   - ${TOLTECA_CPP_ENV}/config
+  - ${TOLTECA_CPP_ENV}/upstream
   repos:
     toltec.taco_recipes_v2: $env/../spack/spack_repo/toltec/taco_recipes_v2
-  packages:
-    # Unity built kids without -march: on x86-64 hosts, build every node for
-    # generic x86_64, not for the host's microarchitecture. Other families
-    # ignore the entry. (A `conflict` under `all` also drops optional
-    # dependencies: Spack weighs it on every node.)
-    all:
-      target: [x86_64]
-    # The preset requires GCC 14 for C++; the root spec chooses GCC 11.5.0.
-    cxx::
-      require: gcc
-    # The preset pins the versions Citlali 4.x uses; the v2 line keeps
-    # Unity's (Conan) versions.
-    fmt::
-      require: "@8.1.1"
-    spdlog::
-      require: "@1.10.0"
-    yaml-cpp::
-      require: "@0.7.0"
-    ceres-solver::
-      require: "@2.0.0"
-    # Ceres's dependencies as in the GCC 11 check (Unity: glog 0.5.0, which
-    # Spack does not have).
-    glog::
-      require: "@0.6.0"
-    gflags::
-      require: "@2.2.2"
-  concretizer:
-    # GCC 11.5.0 in the store was built by the preset's compiler; its graph
-    # sits beside the GCC 11 graph. The default strategy does not finish.
-    duplicates:
-      strategy: full
   config:
     install_tree:
       root: $env/store
