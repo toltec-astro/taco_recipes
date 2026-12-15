@@ -2,8 +2,9 @@
 # runs the v2 preset: Unity's v2 pointing workflow (tolproj, tolteca v1) with
 # Citlali 4.2 and Kidscpp 3.1.0 built by Spack, and the v2 `kids` program from
 # the Kidscpp v1 port (pinned in the preset). Every source is a commit on
-# GitHub: the set that reproduced Unity's redu09 in Docker. To move a source,
-# change its commit here and run `just run update`.
+# GitHub: the set that reproduced Unity's redu09 in Docker, with Citlali moved
+# from 4.2.1 to 4.2.2 (observation dates in UTC). To move a source, change its
+# commit here and run `just run update`.
 #
 # tolproj (in the preset's uv.lock) is private; uv reads it with the Git
 # credentials of the user who runs `just run taco_recipes sync`.
@@ -31,12 +32,12 @@ location:
         - git+https://github.com/toltec-astro/tula.git@b411550d96f68e5ddae44b0897379a5c89e8f772
         # Kidscpp 3.1.0 (the tip of v3.x_spack)
         - git+https://github.com/toltec-astro/kidscpp.git@498ece1113001ae2d42d96d9fc29152aea3eaaef
-        # gw_dev_spack (4.2.1)
-        - git+https://github.com/toltec-astro/citlali.git@a3dd2ef0ac197374e03887724e9e720645e36c6a
+        # gw_dev_spack (4.2.2)
+        - git+https://github.com/toltec-astro/citlali.git@0e0a4f89ca8afdc2277da951dcea76a5a6dbcd97
     # The preset's compiler (GCC 14.2.1) and the host target (zen5), as
     # Unity built Citlali with -march=native.
     specs:
-      - citlali@4.2.1+openmp ^kidscpp@3.1.0
+      - citlali@4.2.2+openmp ^kidscpp@3.1.0
   run:
     # The raw-data tree on izar's data disk, in the LMT layout (data_lmt/
     # with tel/ and toltec/tcs/<interface>/, as Unity's /nese/toltec/data_lmt).
