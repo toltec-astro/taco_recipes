@@ -1,6 +1,7 @@
 # A TolTECA v3 location on izar (Fedora 40, x86_64) whose taco_recipes service
 # runs the v2 preset: Unity's v2 pointing workflow (tolproj, tolteca v1) with
-# Citlali 4.2 and Kidscpp 3.1.0 built by Spack. Every source is a commit on
+# Citlali 4.2 and Kidscpp 3.1.0 built by Spack, and the v2 `kids` program from
+# the Kidscpp v1 port (pinned in the preset). Every source is a commit on
 # GitHub: the set that reproduced Unity's redu09 in Docker. To move a source,
 # change its commit here and run `just run update`.
 #
@@ -19,7 +20,7 @@ location:
         - git+https://github.com/toltec-astro/tolteca_deploy.git@1834e761af18bde6b5be3b0fbb084bb9583bccb8
   src:
     # v2_compat
-    - git+https://github.com/toltec-astro/taco_recipes.git@c98838a1c1171d0641fd67cc5dc3f9a2bdf6e7e0
+    - git+https://github.com/toltec-astro/taco_recipes.git@4eda6a770b98779bd63a00a3346ab7924f78587b
   cpp:
     preset: fedora-gcc14
     develop:
