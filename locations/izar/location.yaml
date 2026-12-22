@@ -47,3 +47,12 @@ location:
       path: /pcdisk/izar.b/toltec.raw/data_lmt
     taco_recipes:
       preset: v2
+      # Shared projects and tolproj's database on izar's final-data disk,
+      # not on the system disk that holds the location.
+      preset_overrides:
+        - path: config.d/50_local.yaml
+          data:
+            storage:
+              project_root: /pcdisk/izar.a/toltec.final/v2/projects
+            paths:
+              db_path: /pcdisk/izar.a/toltec.final/v2/toltec_meta.db
