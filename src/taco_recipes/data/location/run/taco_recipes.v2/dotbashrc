@@ -5,7 +5,7 @@
 # Activates the location, then the v2 Python environment, so that tolproj,
 # tolteca (v1) and citlali run by name, as after sourcing
 # /work/toltec/toltec_shared/dotbashrc_toltec_shared on Unity. Also writes
-# tolproj's configuration ($TOLPROJ_CONFIG) from config.d/.
+# tolproj's configuration ($TOLPROJ_CONFIG) from config.d/ when it changed.
 
 _taco_v2_dir="$(cd -P "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 if [[ ! -x "${_taco_v2_dir}/.venv/bin/python" ]]; then

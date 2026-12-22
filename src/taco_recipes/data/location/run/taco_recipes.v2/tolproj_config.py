@@ -6,7 +6,8 @@ The YAML files of ``<config.d>`` merge in lexical order: mappings merge, and
 other values from a later file replace earlier ones. Environment variables in
 string values are expanded; an unset variable is an error, because tolproj
 runs its ``binaries`` without expanding them. The result is written to
-``$TOLPROJ_CONFIG``.
+``$TOLPROJ_CONFIG`` unless that file already holds it, so a user who cannot
+write the file can still activate the location.
 """
 
 import os
@@ -49,7 +50,9 @@ def main(config_dir):
     for path in sorted(Path(config_dir).glob("*.yaml")):
         merge(merged, yaml.safe_load(path.read_text()) or {})
     output = Path(os.environ["TOLPROJ_CONFIG"])
-    output.write_text(yaml.safe_dump(expand(merged), sort_keys=False))
+    text = yaml.safe_dump(expand(merged), sort_keys=False)
+    if not output.is_file() or output.read_text() != text:
+        output.write_text(text)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,6 @@
 """The v2 preset of the taco_recipes service, projected into a location."""
 
+import os
 import shutil
 import subprocess
 import sys
@@ -257,6 +258,47 @@ def test_activation_runs_the_v2_programs_and_citlali_by_name(root: Path):
     assert _tolproj_config(root)["binaries"]["tolteca_path"] == str(
         venv / "bin" / "tolteca"
     )
+
+
+@pytest.fixture
+def read_only_config(root: Path, service_python: None, location_activation: None):
+    """The service folder and ``tolproj.yaml`` after activation by the maintainer,
+    then without write permission, as for another user."""
+    service = root / "run" / "taco_recipes"
+    (service / ".venv" / "bin" / "activate").write_text("")
+    result = _activate(root, "true")
+    assert result.returncode == 0, result.stderr
+    config = service / "tolproj.yaml"
+    config.chmod(0o444)
+    service.chmod(0o555)
+    yield config
+    service.chmod(0o755)
+    config.chmod(0o644)
+
+
+@pytest.mark.skipif(os.geteuid() == 0, reason="root writes read-only files")
+def test_activation_by_a_user_who_cannot_write_an_unchanged_config(
+    root: Path, read_only_config: Path
+):
+    before = read_only_config.read_text()
+    result = _activate(root, 'echo "$TOLPROJ_CONFIG"')
+    assert result.returncode == 0, result.stderr
+    assert result.stderr == ""
+    assert result.stdout.strip() == str(read_only_config)
+    assert read_only_config.read_text() == before
+
+
+@pytest.mark.skipif(os.geteuid() == 0, reason="root writes read-only files")
+def test_activation_reports_a_changed_config_it_cannot_write(
+    root: Path, read_only_config: Path
+):
+    # The maintainer changed config.d/ and has not activated since.
+    override = root / "run" / "taco_recipes" / "config.d" / "50_local.yaml"
+    override.write_text("storage:\n  project_root: /work/projects\n")
+    before = read_only_config.read_text()
+    result = _activate(root, "true")
+    assert "PermissionError" in result.stderr
+    assert read_only_config.read_text() == before
 
 
 @pytest.mark.usefixtures("location_activation")
