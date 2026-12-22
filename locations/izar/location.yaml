@@ -22,7 +22,7 @@ location:
         - git+https://github.com/toltec-astro/tolteca_deploy.git@1834e761af18bde6b5be3b0fbb084bb9583bccb8
   src:
     # v2_compat
-    - git+https://github.com/toltec-astro/taco_recipes.git@4eda6a770b98779bd63a00a3346ab7924f78587b
+    - git+https://github.com/toltec-astro/taco_recipes.git@dfebe5e947dd3193026f6bf8c3628131ed1f04d8
   cpp:
     preset: fedora-gcc14
     develop:
