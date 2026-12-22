@@ -30,7 +30,7 @@ location:
 ```
 
 The location's C++ environment builds Citlali with the root spec of the v2
-workflow, `citlali@4.2.2+openmp ^kidscpp@3.1.0` (`location.cpp.specs`, with
+workflow, `citlali@4.2.3+openmp ^kidscpp@3.1.0` (`location.cpp.specs`, with
 Citlali `gw_dev_spack` and Kidscpp 3.1.0 as development sources).
 `locations/v2_docker/location.yaml` in the `taco_recipes` repository is a
 complete location for Docker, and `locations/izar/location.yaml` one for izar.
