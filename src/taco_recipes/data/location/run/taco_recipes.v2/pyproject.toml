@@ -2,7 +2,8 @@
 # `just run taco_recipes sync`: tolteca v1, tollan v1, tolproj and kidsproc
 # (imported by tolteca v1, not declared by it) at the commits Unity runs, with
 # the third-party versions of Unity's venv toltec_20241023 (2026-12-06) as
-# constraints.
+# constraints. tolproj is Unity's commit plus one packaging fix (its v2_compat
+# branch): its wheel has every template file, as Unity's editable checkout.
 [project]
 name = "taco_recipes_v2_env"
 version = "0"
@@ -154,5 +155,5 @@ constraint-dependencies = [
 [tool.uv.sources]
 tolteca = { git = "https://github.com/toltec-astro/tolteca.git", rev = "2791e6a1e6349ad1d3ac549a648f41cbc51b98c7" }
 tollan = { git = "https://github.com/toltec-astro/tollan.git", rev = "1fad1b2b550ffc03470b1dacae70a7ef54b9e701" }
-tolproj = { git = "https://github.com/toltec-astro/tolproj.git", rev = "44357c7d4cb2dcda4167ac424588e3e19795fea9" }
+tolproj = { git = "https://github.com/toltec-astro/tolproj.git", rev = "86a9c95c942a12968976aacee1bdc30e6ca988fd" }
 kidsproc = { git = "https://github.com/toltec-astro/kidsproc.git", rev = "6b278436c7b1ee08551f7d4c19695650d57737db" }

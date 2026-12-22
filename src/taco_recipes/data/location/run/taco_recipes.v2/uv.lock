@@ -1804,7 +1804,7 @@ dependencies = [
 requires-dist = [
     { name = "kidsproc", git = "https://github.com/toltec-astro/kidsproc.git?rev=6b278436c7b1ee08551f7d4c19695650d57737db" },
     { name = "tollan", git = "https://github.com/toltec-astro/tollan.git?rev=1fad1b2b550ffc03470b1dacae70a7ef54b9e701" },
-    { name = "tolproj", git = "https://github.com/toltec-astro/tolproj.git?rev=44357c7d4cb2dcda4167ac424588e3e19795fea9" },
+    { name = "tolproj", git = "https://github.com/toltec-astro/tolproj.git?rev=86a9c95c942a12968976aacee1bdc30e6ca988fd" },
     { name = "tolteca", git = "https://github.com/toltec-astro/tolteca.git?rev=2791e6a1e6349ad1d3ac549a648f41cbc51b98c7" },
 ]
 
@@ -1837,7 +1837,7 @@ dependencies = [
 [[package]]
 name = "tolproj"
 version = "0.2.0"
-source = { git = "https://github.com/toltec-astro/tolproj.git?rev=44357c7d4cb2dcda4167ac424588e3e19795fea9#44357c7d4cb2dcda4167ac424588e3e19795fea9" }
+source = { git = "https://github.com/toltec-astro/tolproj.git?rev=86a9c95c942a12968976aacee1bdc30e6ca988fd#86a9c95c942a12968976aacee1bdc30e6ca988fd" }
 dependencies = [
     { name = "astropy" },
     { name = "jsonschema" },

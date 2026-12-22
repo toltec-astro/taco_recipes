@@ -6,7 +6,7 @@ a TolTECA v3 location, until v2 retires. A location selects this preset for its
 
 | Part | Where it lives in the location |
 | --- | --- |
-| tolteca v1, tollan v1, tolproj and kidsproc at Unity's commits, with the versions of Unity's Python environment | `run/taco_recipes/.venv`, from the preset's `uv.lock` |
+| tolteca v1, tollan v1, tolproj and kidsproc at Unity's commits (tolproj with one packaging fix, so the installed package has every template file), with the versions of Unity's Python environment | `run/taco_recipes/.venv`, from the preset's `uv.lock` |
 | The v2 `kids` program (kidscpp v1.x), which `tolproj reduce-tunes` runs | `run/taco_recipes/kids/view/bin/kids`, built by the location's Spack with the packages installed for Citlali |
 | tolproj's configuration | `run/taco_recipes/tolproj.yaml`, written from `config.d/` |
 | tolproj's projects | `run/taco_recipes/projects/` |
