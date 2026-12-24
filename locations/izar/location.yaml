@@ -4,8 +4,9 @@
 # the Kidscpp v1 port (pinned in the preset). Every source is a commit on
 # GitHub: the set that reproduced Unity's redu09 in Docker, with Citlali moved
 # from 4.2.1 to 4.2.2 (observation dates in UTC), then to 4.2.3 (the HDF5
-# diagnostics call inside the NetCDF lock). To move a source, change its
-# commit here and run `just run update`.
+# diagnostics call inside the NetCDF lock), then to 4.2.4 with TulaCMake
+# 595e2d5 (both version strings read at each build). To move a source,
+# change its commit here and run `just run update`.
 #
 # tolproj (in the preset's uv.lock) is private; uv reads it with the Git
 # credentials of the user who runs `just run taco_recipes sync`.
@@ -28,17 +29,17 @@ location:
     develop:
       sources:
         # v3.x_spack
-        - git+https://github.com/toltec-astro/tula_cmake.git@1ea68a1d7c16718d1e1c68459e59affb74078bbf
+        - git+https://github.com/toltec-astro/tula_cmake.git@595e2d51002800f409ffaf35a2fdcfec57966fa4
         # v3.x
         - git+https://github.com/toltec-astro/tula.git@b411550d96f68e5ddae44b0897379a5c89e8f772
         # Kidscpp 3.1.0 (the tip of v3.x_spack)
         - git+https://github.com/toltec-astro/kidscpp.git@498ece1113001ae2d42d96d9fc29152aea3eaaef
-        # gw_dev_spack (4.2.3)
-        - git+https://github.com/toltec-astro/citlali.git@afc946ae64abc6b95aba548360290f82d7d55a4e
+        # gw_dev_spack (4.2.4)
+        - git+https://github.com/toltec-astro/citlali.git@9f0f1f13e9ec751d72586f000b66f8c58dc56f1e
     # The preset's compiler (GCC 14.2.1) and the host target (zen5), as
     # Unity built Citlali with -march=native.
     specs:
-      - citlali@4.2.3+openmp ^kidscpp@3.1.0
+      - citlali@4.2.4+openmp ^kidscpp@3.1.0
   run:
     # The raw-data tree on izar's data disk, in the LMT layout (data_lmt/
     # with tel/ and toltec/tcs/<interface>/, as Unity's /nese/toltec/data_lmt).

@@ -7,7 +7,7 @@
 #   taco_recipes            a checkout with the v2 preset
 #   tula_cmake, tula        recipe repositories
 #   kidscpp                 at 3.1.0
-#   citlali                 at gw_dev_spack (4.2.3)
+#   citlali                 at gw_dev_spack (4.2.4)
 #
 # and the raw-data archive at /data_lmt. Keep the container user's home in a
 # volume too: the Spack store (user scope) and uv's Python are there.
@@ -40,7 +40,7 @@ location:
         - file:///opt/toltec/sources/kidscpp
         - file:///opt/toltec/sources/citlali
     specs:
-      - citlali@4.2.3+openmp %cxx=gcc@14.2.0 ^kidscpp@3.1.0
+      - citlali@4.2.4+openmp %cxx=gcc@14.2.0 ^kidscpp@3.1.0
   run:
     data_lmt:
       type: symlink
